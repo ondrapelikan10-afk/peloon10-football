@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Osobní fotbalový deník PELOON10 FOOTBALL">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>PELOON10 FOOTBALL</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brand-mark">P10</div><div><b>PELOON10</b><small>FOOTBALL · PLAYER DIARY</small></div></div>
+    <div class="shirt">39</div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TVŮJ OSOBNÍ FOTBALOVÝ DENÍK</p>
+      <h1 id="page-title">Můj fotbalový svět <span>⚽</span></h1>
+      <p class="muted" id="page-subtitle">Všechno důležité na jednom místě.</p>
+    </section>
+    <nav class="tabs" aria-label="Navigace">
+      <button class="tab active" data-tab="home"><span>⌂</span>Domů</button>
+      <button class="tab" data-tab="stats"><span>▥</span>Výkony</button>
+      <button class="tab" data-tab="health"><span>♡</span>Zdraví</button>
+      <button class="tab" data-tab="training"><span>⚡</span>Trénink</button>
+      <button class="tab" data-tab="profile"><span>◉</span>Profil</button>
+    </nav>
+
+    <section class="view active" id="home">
+      <div class="section-head"><div><p class="eyebrow">PŘEHLED HRÁČE</p><h2>Vítej zpět!</h2></div><span class="pill">SEZÓNA 2026/27</span></div>
+      <div class="stats-grid">
+        <article class="tile"><small>KLUB</small><strong class="club">SK Olympia<br>Dolní Břežany</strong></article>
+        <article class="tile"><small>ČÍSLO DRESU</small><strong class="big">39</strong></article>
+        <article class="tile"><small>VÝŠKA</small><strong class="big">156 <i>cm</i></strong></article>
+        <article class="tile"><small>VÁHA</small><strong class="big">45 <i>kg</i></strong></article>
+      </div>
+      <div class="panel"><h3>Moje fotbalové cíle</h3><ul class="goal-list"><li>Zlepšovat techniku s míčem</li><li>Budovat sílu a stabilitu</li><li>Zlepšovat výbušnost</li><li>Udržet krok se staršími hráči</li></ul></div>
+      <div class="panel"><h3>Oblíbené kluby</h3><div class="clubs"><span>🔴 Sparta Praha</span><span>🔴 Liverpool</span></div></div>
+    </section>
+
+    <section class="view" id="stats">
+      <div class="section-head"><div><p class="eyebrow">SEZÓNA 2026/27</p><h2>Moje výkony</h2></div></div>
+      <div class="panel team"><h3>A tým <span>4. liga U15</span></h3><div class="triple"><div><b>8</b><small>Zápasy</small></div><div><b>1</b><small>Góly</small></div><div><b>4</b><small>Asistence</small></div></div></div>
+      <div class="panel team"><h3>B tým <span>6. liga U15</span></h3><div class="triple"><div><b>4</b><small>Zápasy</small></div><div><b>2</b><small>Góly</small></div><div><b>5</b><small>Asistence</small></div></div></div>
+      <div class="total"><small>CELKEM GÓLOVÝCH PŘÍSPĚVKŮ</small><b>12</b><span>3 góly + 9 asistencí</span></div>
+      <div class="panel"><h3>Upravit statistiky</h3><p class="muted">Změny se uloží pouze v tomto zařízení.</p>
+        <div class="edit-grid">
+          <label>A tým – zápasy<input id="a-m" type="number" min="0" value="8"></label>
+          <label>A tým – góly<input id="a-g" type="number" min="0" value="1"></label>
+          <label>A tým – asistence<input id="a-a" type="number" min="0" value="4"></label>
+          <label>B tým – zápasy<input id="b-m" type="number" min="0" value="4"></label>
+          <label>B tým – góly<input id="b-g" type="number" min="0" value="2"></label>
+          <label>B tým – asistence<input id="b-a" type="number" min="0" value="5"></label>
+        </div><button class="primary" id="save-stats">Uložit statistiky</button>
+      </div>
+    </section>
+
+    <section class="view" id="health">
+      <div class="section-head"><div><p class="eyebrow">REGENERACE A POHODA</p><h2>Mé zdraví</h2></div><span class="pill amber">SLEDOVÁNÍ</span></div>
+      <div class="panel"><h3>Koleno</h3><p class="muted">Poslední zaznamenané informace z deníku:</p><ul class="goal-list"><li>Potíže pod čéškou / v oblasti holenní kosti</li><li>Bolest při dřepu a skákání</li><li>Přeskakování při pokrčení a lupnutí</li><li>Začátek po prudkém vstávání ze židle</li></ul><p class="notice">Pokud koleno stále přeskakuje, bolí nebo otéká, řekni to rodičům a nechej ho zkontrolovat lékařem. Návrat do sportu by měl být bez bolesti a omezení.</p></div>
+      <div class="panel"><h3>Záznam zdravotního stavu</h3><p class="muted">Zapiš, jak se dnes cítíš. Nejde o diagnózu.</p><textarea data-notes="health" placeholder="Např. koleno dnes při chůzi nebolelo..."></textarea><button class="primary save-note" data-key="health">Uložit záznam</button><div class="saved" id="saved-health"></div></div>
+    </section>
+
+    <section class="view" id="training">
+      <div class="section-head"><div><p class="eyebrow">TÝDENNÍ REŽIM</p><h2>Můj trénink</h2></div></div>
+      <div class="panel schedule">
+        <div><b>Pondělí</b><span>Fotbalový trénink</span></div><div><b>Úterý</b><span>Fotbalový trénink</span></div><div><b>Středa</b><span>Fotbalový trénink</span></div><div><b>Čtvrtek</b><span>Volno</span></div><div><b>Pátek</b><span>Technika</span></div><div><b>Víkend</b><span>Obvykle 1–2 zápasy</span></div>
+      </div>
+      <div class="panel"><h3>Tréninkový deník</h3><textarea data-notes="training" placeholder="Co jsi trénoval? Co se povedlo?"></textarea><button class="primary save-note" data-key="training">Uložit trénink</button><div class="saved" id="saved-training"></div></div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="section-head"><div><p class="eyebrow">PLAYER CARD</p><h2>Profil hráče</h2></div></div>
+      <div class="player-card"><div class="card-top"><span>SK OLYMPIA DOLNÍ BŘEŽANY</span><b>U15</b></div><div class="player-number">39</div><h2>PELOON10</h2><p>ZÁLOŽNÍK</p><div class="card-bottom"><span>156 cm</span><span>45 kg</span><span>ČÍSLO 39</span></div></div>
+      <div class="panel"><h3>Osobní údaje</h3><div class="profile-row"><span>Klub</span><b>SK Olympia Dolní Břežany</b></div><div class="profile-row"><span>Pozice</span><b>Záložník</b></div><div class="profile-row"><span>Oblíbené týmy</span><b>Sparta, Liverpool</b></div><div class="profile-row"><span>Výška</span><b>156 cm</b></div><div class="profile-row"><span>Váha</span><b>cca 45 kg</b></div></div>
+    </section>
+
+    <section class="panel notes-panel"><h3>Rychlá poznámka</h3><textarea id="quick-note" placeholder="Zápas, gól, asistence, nápad..."></textarea><button class="primary" id="save-quick">Přidat poznámku</button><div id="quick-list" class="saved"></div></section>
+  </main>
+  <footer>PELOON10 FOOTBALL <span>•</span> TVŮJ DENÍK, TVŮJ HŘIŠTĚ</footer>
+  <script src="app.js"></script>
+</body>
+</html>
