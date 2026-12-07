@@ -1,77 +1,243 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101014">
-<meta name="description" content="Osobní fotbalový deník PELOON10 FOOTBALL">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PELOON10 FOOTBALL</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0d11;--panel:#17171e;--panel2:#202028;--red:#ed2538;--red2:#a90f22;--muted:#a5a5b1;--line:#30303a;--white:#f7f7fa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a1018 0,transparent 42%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:#101014ed;border-bottom:1px solid #29232a;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ff394b,#970b1c);display:grid;place-items:center;font-weight:950;box-shadow:0 5px 20px #ed253833}.brand b{display:block;letter-spacing:1.5px}.brand small{font-size:10px;letter-spacing:1.7px;color:var(--muted)}.shirt{font-size:23px;font-weight:900;color:var(--red);border:1px solid #6c1b29;border-radius:10px;padding:4px 11px}
-main{max-width:760px;margin:auto;padding:20px 16px 35px}.hero{padding:18px 2px 22px}.eyebrow{font-size:10px;letter-spacing:2px;color:#ff6876;font-weight:800;margin:0 0 8px}h1{font-size:clamp(27px,7vw,39px);line-height:1.1;margin:0 0 9px;letter-spacing:-1px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;position:sticky;top:68px;z-index:4;padding:8px 0 12px;background:#0d0d11f2;backdrop-filter:blur(10px)}
-.tab{border:1px solid var(--line);background:#17171e;color:#b9b9c3;border-radius:11px;padding:9px 3px;font-size:10px;font-weight:700;min-width:0}.tab span{display:block;font-size:17px;margin-bottom:3px}.tab.active{background:linear-gradient(145deg,#e9273b,#a90f22);border-color:#f04b5b;color:white;box-shadow:0 5px 15px #e9273b30}
-.view{display:none}.view.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0}.section-head h2{margin:0;font-size:25px}.pill{font-size:9px;font-weight:800;letter-spacing:1px;padding:7px 9px;border-radius:30px;background:#2c171d;color:#ff7a86;border:1px solid #61202b}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.panel,.total,.player-card{background:linear-gradient(145deg,#1b1b23,#141419);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0002}.tile small,.total small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:8px}.tile strong{font-size:18px}.tile .big{font-size:28px;color:white}.tile i{font-size:12px;color:var(--muted);font-style:normal}.club{line-height:1.25}.panel h3{margin:0 0 12px;font-size:16px}.goal-list{padding-left:19px;margin:0;color:#d6d6de;font-size:13px;line-height:1.9}.clubs{display:flex;flex-wrap:wrap;gap:8px}.clubs span{background:#24242d;border:1px solid #393943;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:700}
-.team h3{display:flex;justify-content:space-between;align-items:center}.team h3 span{font-size:10px;color:#ff7783;background:#32151c;padding:5px 8px;border-radius:20px}.triple{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.triple b{display:block;font-size:27px}.triple small{color:var(--muted);font-size:10px}.total{text-align:center;background:linear-gradient(140deg,#42131d,#1b151b);border-color:#762333}.total b{display:block;font-size:42px;color:#ff4658}.total span{font-size:11px;color:#e3b6bc}
-label{display:block;color:#c9c9d2;font-size:11px;font-weight:700;margin-bottom:10px}input,textarea{width:100%;margin-top:6px;border:1px solid #3b3b46;border-radius:10px;background:#101015;color:white;padding:11px 12px;font:inherit;font-size:14px;outline:none}input:focus,textarea:focus{border-color:var(--red)}textarea{min-height:95px;resize:vertical}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.primary{width:100%;border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(135deg,#f02b40,#a80e21);color:white;font-weight:850;font-size:13px;margin-top:5px}.secondary{border:1px solid #49414a;background:#22212a;color:white;border-radius:10px;padding:10px 12px;font-weight:700}.saved{font-size:12px;color:#d9d9e1;line-height:1.6;margin-top:10px;white-space:pre-wrap}.notice{font-size:12px;line-height:1.6;background:#2a1d17;border-left:3px solid #e6a14a;border-radius:8px;padding:11px;color:#f0d7b8}
-.schedule>div,.profile-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.schedule>div:last-child,.profile-row:last-child{border:0}.schedule span,.profile-row span{color:var(--muted)}.player-card{background:radial-gradient(circle at 80% 30%,#5a1824,#19151b 58%);border:1px solid #8a2938;text-align:center;padding:20px}.card-top,.card-bottom{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1px;color:#e6aab1;font-weight:800}.player-number{font-size:90px;font-weight:1000;line-height:1.1;color:white;text-shadow:4px 5px 0 #8e1728}.player-card h2{margin:0;font-size:25px;letter-spacing:3px}.player-card p{color:#ff6473;font-size:11px;letter-spacing:3px;font-weight:800}.card-bottom{margin-top:20px;color:#fff}
-.chat-intro{border:1px solid #702331;background:linear-gradient(140deg,#35131b,#19151b);border-radius:15px;padding:15px;margin-bottom:12px}.chat-intro strong{font-size:17px}.chat-bubble{padding:12px;border-radius:13px;background:#24242d;border:1px solid #383842;font-size:13px;line-height:1.6;margin:9px 0}.chat-bubble.user{background:#3a151e;border-color:#712432;margin-left:24px}.chat-compose{display:flex;gap:7px}.chat-compose input{margin:0;min-width:0}.chat-compose button{width:auto;padding:0 14px;margin:0}
-footer{text-align:center;padding:25px;color:#777782;font-size:10px;letter-spacing:1.5px}footer span{color:var(--red)}
-@media(max-width:390px){.tabs{gap:3px}.tab{font-size:9px;padding:8px 1px}.tab span{font-size:15px}.tile{padding:13px}.tile strong{font-size:16px}}
+:root{--red:#ed2638;--bg:#090909;--card:#171717;--muted:#999}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:24px 18px;background:linear-gradient(130deg,#30070d,#111);border-bottom:2px solid var(--red)}
+header h1{margin:0;font-size:25px;letter-spacing:1px}
+header p{color:#bbb;margin:7px 0 0;font-size:12px}
+main{padding:16px;max-width:700px;margin:auto}
+.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:12px 0}
+h3{margin:0 0 10px;color:var(--red)}
+.card{background:var(--card);border:1px solid #292929;border-radius:14px;padding:16px;margin:12px 0}
+.big{font-size:32px;font-weight:bold}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#202020;padding:13px 8px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--red)}
+button{background:var(--red);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#333}
+input,textarea{width:100%;padding:12px;background:#242424;color:white;border:1px solid #444;border-radius:9px;margin:7px 0;font:inherit}
+textarea{min-height:75px;resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;overflow-x:auto;z-index:5}
+nav button{background:transparent;color:#aaa;border-radius:0;flex:1;min-width:65px;padding:13px 5px;font-size:11px}
+nav button.active{color:var(--red);border-top:2px solid var(--red)}
+.chat{height:290px;overflow:auto;background:#101010;border-radius:10px;padding:10px;margin:10px 0}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.bot{background:#292929}.me{background:#76202a;margin-left:auto}
+.tag{display:inline-block;background:#292929;color:#ff6674;padding:6px 9px;border-radius:20px;margin:3px;font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">P10</div><div><b>PELOON10</b><small>FOOTBALL · PLAYER DIARY</small></div></div><div class="shirt">39</div></header>
+<header>
+<h1>PELOON10 FOOTBALL</h1>
+<p>TVŮJ FOTBALOVÝ DENÍK • VERZE 3.0</p>
+</header>
 <main>
-<section class="hero"><p class="eyebrow">TVŮJ OSOBNÍ FOTBALOVÝ DENÍK</p><h1>Můj fotbalový svět ⚽</h1><p class="muted">Všechno důležité na jednom místě.</p></section>
-<nav class="tabs" aria-label="Navigace">
-<button class="tab active" data-tab="home"><span>⌂</span>Domů</button><button class="tab" data-tab="stats"><span>▥</span>Výkony</button><button class="tab" data-tab="health"><span>♡</span>Zdraví</button><button class="tab" data-tab="training"><span>⚡</span>Trénink</button><button class="tab" data-tab="profile"><span>◉</span>Profil</button><button class="tab" data-tab="ai"><span>✦</span>AI chat</button>
+<section id="home" class="page active">
+<h2>Vítej zpět! ⚽</h2>
+<div class="card">
+<h3>PLAYER PROFILE</h3>
+<div class="big">PELOON10</div>
+<p>SK Olympia Dolní Břežany</p>
+<span class="tag">Záložník</span><span class="tag">Dres 39</span>
+</div>
+<div class="stats">
+<div class="stat"><strong>3</strong><small>Góly</small></div>
+<div class="stat"><strong>9</strong><small>Asistence</small></div>
+<div class="stat"><strong>12</strong><small>Body</small></div>
+</div>
+<div class="card">
+<h3>MOJE CÍLE</h3>
+<p>⚡ Zlepšovat techniku</p>
+<p>💪 Být silnější</p>
+<p>🎯 Pomáhat týmu</p>
+</div>
+</section>
+
+<section id="perform" class="page">
+<h2>📊 Moje výkony</h2>
+<div class="card">
+<h3>A TÝM • 4. LIGA U15</h3>
+<div class="stats">
+<div class="stat"><strong id="ag">1</strong>Góly</div>
+<div class="stat"><strong id="aa">4</strong>Asistence</div>
+<div class="stat"><strong id="am">8</strong>Zápasy</div>
+</div>
+</div>
+<div class="card">
+<h3>B TÝM • 6. LIGA U15</h3>
+<div class="stats">
+<div class="stat"><strong id="bg">2</strong>Góly</div>
+<div class="stat"><strong id="ba">5</strong>Asistence</div>
+<div class="stat"><strong id="bm">4</strong>Zápasy</div>
+</div>
+</div>
+<div class="card">
+<h3>UPRAVIT STATISTIKY</h3>
+<p class="muted">Změny se ukládají v tomto zařízení.</p>
+<label>Góly A tým</label><input id="iag" type="number" min="0">
+<label>Asistence A tým</label><input id="iaa" type="number" min="0">
+<label>Zápasy A tým</label><input id="iam" type="number" min="0">
+<label>Góly B tým</label><input id="ibg" type="number" min="0">
+<label>Asistence B tým</label><input id="iba" type="number" min="0">
+<label>Zápasy B tým</label><input id="ibm" type="number" min="0">
+<button onclick="saveStats()">Uložit statistiky</button>
+</div>
+<div class="card">
+<h3>FOTBALOVÉ POZNÁMKY</h3>
+<textarea id="notes" placeholder="Co se ti povedlo? Co chceš zlepšit?"></textarea>
+<button onclick="saveNotes()">Uložit poznámky</button>
+</div>
+</section>
+
+<section id="health" class="page">
+<h2>❤️ Zdraví</h2>
+<div class="card">
+<h3>Jak se dnes cítíš?</h3>
+<textarea id="healthnote" placeholder="Zapiš bolest, únavu nebo jak se cítíš..."></textarea>
+<button onclick="saveHealth()">Uložit záznam</button>
+</div>
+<div class="card">
+<h3>⚠️ Důležité</h3>
+<p>Pokud tě bolí koleno, přeskakuje nebo otéká, řekni to rodičům. Při bolesti nepokračuj v tréninku přes sílu. Zdravotní potíže musí případně posoudit lékař.</p>
+</div>
+</section>
+
+<section id="training" class="page">
+<h2>💪 Trénink</h2>
+<div class="card">
+<h3>TÝDENNÍ PLÁN</h3>
+<p><b>Pondělí:</b> Fotbalový trénink</p>
+<p><b>Úterý:</b> Fotbalový trénink</p>
+<p><b>Středa:</b> Fotbalový trénink</p>
+<p><b>Čtvrtek:</b> Odpočinek / regenerace</p>
+<p><b>Pátek:</b> Technika</p>
+<p><b>Víkend:</b> Zápas nebo regenerace</p>
+</div>
+<div class="card">
+<h3>MOJE TRÉNINKOVÉ POZNÁMKY</h3>
+<textarea id="trainingnote" placeholder="Zapiš si, co chceš trénovat..."></textarea>
+<button onclick="saveTraining()">Uložit</button>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Profil hráče</h2>
+<div class="card">
+<h3>PELOON10</h3>
+<p>Klub: SK Olympia Dolní Břežany</p>
+<p>Číslo dresu: 39</p>
+<p>Pozice: Záložník</p>
+<p>Výška: 156 cm</p>
+<p>Váha: přibližně 45 kg</p>
+<p>Oblíbené kluby: Sparta Praha ❤️, Liverpool 🔴</p>
+</div>
+</section>
+
+<section id="ai" class="page">
+<h2>🤖 PELOON AI</h2>
+<p class="muted">Offline fotbalový asistent</p>
+<div class="card">
+<div>
+<button onclick="quick('Jaký trénink mám dělat?')">Trénink</button>
+<button onclick="quick('Jak se připravit na zápas?')">Zápas</button>
+<button onclick="quick('Jak bezpečně posílit?')">Síla</button>
+<button onclick="quick('Jak regenerovat?')">Regenerace</button>
+</div>
+<div id="chat" class="chat">
+<div class="msg bot">Ahoj! Jsem PELOON AI ⚽ Zeptej se mě na fotbal, trénink nebo regeneraci.</div>
+</div>
+<input id="question" placeholder="Napiš svou otázku..." onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">Odeslat</button>
+<button class="secondary" onclick="clearChat()">Smazat chat</button>
+<p class="muted">Tento asistent funguje offline a odpovídá pomocí přednastavených pravidel. Není to skutečná generativní AI.</p>
+</div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="show('home',this)">Domů</button>
+<button onclick="show('perform',this)">Výkony</button>
+<button onclick="show('health',this)">Zdraví</button>
+<button onclick="show('training',this)">Trénink</button>
+<button onclick="show('profile',this)">Profil</button>
+<button onclick="show('ai',this)">PELOON AI</button>
 </nav>
-<section class="view active" id="home">
-<div class="section-head"><div><p class="eyebrow">PŘEHLED HRÁČE</p><h2>Vítej zpět!</h2></div><span class="pill">SEZÓNA 2026/27</span></div>
-<div class="grid"><article class="tile"><small>KLUB</small><strong class="club">SK Olympia<br>Dolní Břežany</strong></article><article class="tile"><small>ČÍSLO DRESU</small><strong class="big">39</strong></article><article class="tile"><small>VÝŠKA</small><strong class="big">156 <i>cm</i></strong></article><article class="tile"><small>VÁHA</small><strong class="big">45 <i>kg</i></strong></article></div>
-<div class="panel"><h3>Moje fotbalové cíle</h3><ul class="goal-list"><li>Zlepšovat techniku s míčem</li><li>Budovat sílu a stabilitu</li><li>Zlepšovat výbušnost</li><li>Udržet krok se staršími hráči</li></ul></div><div class="panel"><h3>Oblíbené kluby</h3><div class="clubs"><span>🔴 Sparta Praha</span><span>🔴 Liverpool</span></div></div>
-</section>
-<section class="view" id="stats"><div class="section-head"><div><p class="eyebrow">SEZÓNA 2026/27</p><h2>Moje výkony</h2></div></div>
-<div class="panel team"><h3>A tým <span>4. liga U15</span></h3><div class="triple"><div><b id="a-m-show">8</b><small>Zápasy</small></div><div><b id="a-g-show">1</b><small>Góly</small></div><div><b id="a-a-show">4</b><small>Asistence</small></div></div></div>
-<div class="panel team"><h3>B tým <span>6. liga U15</span></h3><div class="triple"><div><b id="b-m-show">4</b><small>Zápasy</small></div><div><b id="b-g-show">2</b><small>Góly</small></div><div><b id="b-a-show">5</b><small>Asistence</small></div></div></div>
-<div class="total"><small>CELKEM GÓLOVÝCH PŘÍSPĚVKŮ</small><b id="total-show">12</b><span id="total-detail">3 góly + 9 asistencí</span></div>
-<div class="panel"><h3>Upravit statistiky</h3><p class="muted">Změny se ukládají v tomto zařízení.</p><div class="edit-grid">
-<label>A tým – zápasy<input id="a-m" type="number" min="0" value="8"></label><label>A tým – góly<input id="a-g" type="number" min="0" value="1"></label><label>A tým – asistence<input id="a-a" type="number" min="0" value="4"></label><label>B tým – zápasy<input id="b-m" type="number" min="0" value="4"></label><label>B tým – góly<input id="b-g" type="number" min="0" value="2"></label><label>B tým – asistence<input id="b-a" type="number" min="0" value="5"></label></div><button class="primary" id="save-stats">Uložit statistiky</button></div></section>
-<section class="view" id="health"><div class="section-head"><div><p class="eyebrow">REGENERACE A POHODA</p><h2>Mé zdraví</h2></div><span class="pill">DENÍK</span></div>
-<div class="panel"><h3>Zdravotní poznámka</h3><p class="muted">Zapiš, jak se dnes cítíš. Deník neurčuje diagnózu.</p><textarea id="health-note" placeholder="Např. koleno dnes při chůzi nebolelo..."></textarea><button class="primary" data-save="health-note">Uložit záznam</button><div class="saved" id="health-saved"></div><p class="notice">Pokud máš bolest, otok nebo se koleno zasekává či přeskakuje, řekni to rodičům a domluvte kontrolu u lékaře. Do sportu se vracej až bez bolesti a omezení.</p></div></section>
-<section class="view" id="training"><div class="section-head"><div><p class="eyebrow">TÝDENNÍ REŽIM</p><h2>Můj trénink</h2></div></div>
-<div class="panel schedule"><div><b>Pondělí</b><span>Fotbalový trénink</span></div><div><b>Úterý</b><span>Fotbalový trénink</span></div><div><b>Středa</b><span>Fotbalový trénink</span></div><div><b>Čtvrtek</b><span>Volno</span></div><div><b>Pátek</b><span>Technika</span></div><div><b>Víkend</b><span>Obvykle 1–2 zápasy</span></div></div>
-<div class="panel"><h3>Tréninkový deník</h3><textarea id="training-note" placeholder="Co jsi trénoval? Co se povedlo?"></textarea><button class="primary" data-save="training-note">Uložit trénink</button><div class="saved" id="training-saved"></div></div></section>
-<section class="view" id="profile"><div class="section-head"><div><p class="eyebrow">PLAYER CARD</p><h2>Profil hráče</h2></div></div>
-<div class="player-card"><div class="card-top"><span>SK OLYMPIA DOLNÍ BŘEŽANY</span><b>U15</b></div><div class="player-number">39</div><h2>PELOON10</h2><p>ZÁLOŽNÍK</p><div class="card-bottom"><span>156 cm</span><span>45 kg</span><span>ČÍSLO 39</span></div></div>
-<div class="panel"><h3>Osobní údaje</h3><div class="profile-row"><span>Klub</span><b>SK Olympia Dolní Břežany</b></div><div class="profile-row"><span>Pozice</span><b>Záložník</b></div><div class="profile-row"><span>Oblíbené týmy</span><b>Sparta, Liverpool</b></div><div class="profile-row"><span>Výška</span><b>156 cm</b></div><div class="profile-row"><span>Váha</span><b>cca 45 kg</b></div></div></section>
-<section class="view" id="ai"><div class="section-head"><div><p class="eyebrow">TVŮJ FOTBALOVÝ PARŤÁK</p><h2>PELOON AI</h2></div><span class="pill">PŘIPRAVUJE SE</span></div>
-<div class="chat-intro"><strong>✦ Ahoj, jsem PELOON AI.</strong><p class="muted">Tady budeš moct řešit trénink, zápasy, statistiky, regeneraci i svůj fotbalový deník.</p></div>
-<div class="chat-bubble">Základní chatovací obrazovka je připravená. Abych ti mohl odpovídat jako skutečná AI, musíme ji bezpečně propojit se serverem. Přístupový klíč nesmí být uložený přímo v této stránce.</div>
-<div class="chat-bubble">Zatím si můžeš poznamenat, co chceš s PELOON AI řešit, do rychlé poznámky níže.</div>
-<div class="panel"><h3>Co chceš s PELOON AI umět?</h3><textarea id="ai-idea" placeholder="Např. ať mi pomáhá vyhodnocovat zápasy..."></textarea><button class="primary" data-save="ai-idea">Uložit můj nápad</button><div class="saved" id="ai-idea-saved"></div></div>
-</section>
-<div class="panel"><h3>Rychlá poznámka</h3><textarea id="quick-note" placeholder="Zápas, gól, asistence, nápad..."></textarea><button class="primary" id="save-quick">Přidat poznámku</button><div id="quick-list" class="saved"></div></div>
-</main><footer>PELOON10 FOOTBALL <span>•</span> TVŮJ DENÍK, TVÉ HŘIŠTĚ</footer>
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{const v=localStorage.getItem('p10_'+key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};
-const write=(key,value)=>{try{localStorage.setItem('p10_'+key,JSON.stringify(value));return true}catch(e){alert('Uložení se nepodařilo. Zkontroluj místo v zařízení.');return false}};
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));
-const statKeys=['a-m','a-g','a-a','b-m','b-g','b-a'];
-function renderStats(s){statKeys.forEach(k=>{ $(k).value=s[k];$(k+'-show').textContent=s[k]});const goals=Number(s['a-g'])+Number(s['b-g']),assists=Number(s['a-a'])+Number(s['b-a']);$('total-show').textContent=goals+assists;$('total-detail').textContent=goals+' góly + '+assists+' asistencí';}
-let stats=read('stats',{'a-m':8,'a-g':1,'a-a':4,'b-m':4,'b-g':2,'b-a':5});renderStats(stats);
-$('save-stats').addEventListener('click',()=>{const next={};statKeys.forEach(k=>next[k]=Math.max(0,Math.floor(Number($(k).value)||0)));if(write('stats',next)){stats=next;renderStats(stats);alert('Statistiky byly uloženy!');}});
-function restoreNote(id,key){const value=read(key,'');$(id).value=value;const saved=$(id.replace('-note','-saved'))||$(id+'-saved');if(saved&&value)saved.textContent='Poslední uložený záznam: '+value;}
-restoreNote('health-note','health-note');restoreNote('training-note','training-note');restoreNote('ai-idea','ai-idea');
-document.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.save;const key=id; if(write(key,$(id).value)){const target=$(id.replace('-note','-saved'))||$(id+'-saved');if(target)target.textContent='Uloženo: '+$(id).value;alert('Uloženo!');}}));
-let quick=read('quick',[]);function renderQuick(){$('quick-list').innerHTML=quick.length?quick.map((x,i)=>'<div class="chat-bubble">'+escapeHtml(x)+' <button class="secondary" data-del="'+i+'" style="float:right;padding:4px 8px">Smazat</button></div>').join(''):'Zatím tu nemáš žádné poznámky.';document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{quick.splice(Number(b.dataset.del),1);write('quick',quick);renderQuick()}));}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('save-quick').addEventListener('click',()=>{const v=$('quick-note').value.trim();if(!v)return;quick.unshift(v);write('quick',quick);$('quick-note').value='';renderQuick();});renderQuick();
+function show(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function saveStats(){
+['ag','aa','am','bg','ba','bm'].forEach(id=>{
+let input=document.getElementById('i'+id);
+let val=Math.max(0,Number(input.value)||0);
+localStorage.setItem('p10_'+id,val);
+document.getElementById(id).textContent=val;
+});
+alert('Statistiky uloženy!');
+}
+function loadStats(){
+['ag','aa','am','bg','ba','bm'].forEach(id=>{
+let v=localStorage.getItem('p10_'+id);
+if(v!==null)document.getElementById(id).textContent=v;
+});
+}
+function saveNotes(){localStorage.setItem('p10_notes',document.getElementById('notes').value);alert('Poznámky uloženy!')}
+function saveHealth(){localStorage.setItem('p10_health',document.getElementById('healthnote').value);alert('Záznam uložen!')}
+function saveTraining(){localStorage.setItem('p10_training',document.getElementById('trainingnote').value);alert('Trénink uložen!')}
+function addMsg(txt,cls){
+let d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;
+document.getElementById('chat').appendChild(d);
+document.getElementById('chat').scrollTop=99999;
+}
+function answer(q){
+q=q.toLowerCase();
+if(q.includes('bol')||q.includes('kolen')||q.includes('zdrav')||q.includes('přeskak')){
+return 'Pokud tě něco bolí nebo ti přeskakuje koleno, řekni to rodičům. Nepokračuj přes bolest a domluvte se na vyšetření u lékaře. Já neumím stanovit diagnózu.';
+}
+if(q.includes('zápas')||q.includes('připrav')){
+return 'Před zápasem se dobře vyspi, dej si známé jídlo s dostatkem sacharidů, pij vodu a udělej si postupné rozcvičení. Hlavně se soustřeď na první jednoduché přihrávky.';
+}
+if(q.includes('sí')||q.includes('posíl')||q.includes('sval')){
+return 'Začni technikou pohybu: dřep jen bez bolesti, plank, dead bug a kliky o zeď. Cvič správně a s rezervou, ne do vyčerpání. Pokud tě něco bolí, cvik vynech.';
+}
+if(q.includes('regener')||q.includes('odpoč')){
+return 'Po tréninku doplň jídlo a tekutiny, dej si klidnou chůzi a dopřej si dostatek spánku. Odpočinek je součást tréninku.';
+}
+if(q.includes('trén')||q.includes('cvič')){
+return 'Zaměř se na první dotek, vedení míče, přihrávky a orientaci před převzetím míče. K tomu přidej jen lehké posilování bez bolesti.';
+}
+if(q.includes('statist')||q.includes('gól')||q.includes('asist')){
+return 'Tvoje statistiky si můžeš upravit v záložce Výkony. Sleduj nejen góly a asistence, ale také přihrávky, pohyb a práci pro tým.';
+}
+return 'To je dobrá otázka! Zkus mi napsat, jestli se ptáš na trénink, zápas, techniku, sílu nebo regeneraci. Jsem offline asistent, takže mám omezené odpovědi.';
+}
+function send(){
+let el=document.getElementById('question'),q=el.value.trim();
+if(!q)return;
+addMsg(q,'me');addMsg(answer(q),'bot');el.value='';
+}
+function quick(q){document.getElementById('question').value=q;send()}
+function clearChat(){
+document.getElementById('chat').innerHTML='<div class="msg bot">Chat byl vymazán. Na co se chceš zeptat? ⚽</div>';
+}
+window.addEventListener('load',()=>{
+loadStats();
+['notes','healthnote','trainingnote'].forEach((id,i)=>{
+let keys=['p10_notes','p10_health','p10_training'];
+document.getElementById(id).value=localStorage.getItem(keys[i])||'';
+});
+});
 </script>
-</body></html>
+</body>
+</html>
